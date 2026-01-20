@@ -3,7 +3,7 @@
     --background: #101114;
     --primary-color: #1c1d20;
     --secondary-color: #4A4D57;
-    --accent-color: #00FFC4;
+    --accent-color: #00c3ff;
     --text-color: #F9F9F9;
 }
 
@@ -92,18 +92,36 @@ form{
 }
 
  /* Todo's */
- .todo{
+.todo{
     margin-bottom: 10px;
     padding: 0 16px; 
     background-color: var(--primary-color);
     border-radius: 15px;
     display: flex;
     align-items: center;
- }
+}
 
- .todo .todo-text{
+.todo .todo-text{
     padding: 15px;
     padding-right: 0;
     flex-grow: 1;
- }
- 
+}
+
+.delete-button{
+    padding: 3px;
+    background: none;
+    border: none;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+}
+
+.delete-button svg{
+    transition: 200ms ease;
+}
+
+.delete-button:hover{
+    fill: #ff0033;
+}
+
