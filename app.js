@@ -57,3 +57,8 @@ function createTodoItem(todo, todoIndex) {
     ` 
     return todoLI;
 }
+
+function saveTodos(){
+    localStorage.setItem("todos", allTodos)
+}
+
