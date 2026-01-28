@@ -3,7 +3,9 @@ const todoForm = document.querySelector('form');
 const todoInput = document.getElementById('todo-input');
 const todoListUL = document.getElementById('todo-list');
 
-let allTodos = [];
+let allTodos = getTodos();
+// console.log(allTodos);
+updateTodoList();
 
 todoForm.addEventListener('submit', function (e) {
     e.preventDefault();
@@ -12,10 +14,15 @@ todoForm.addEventListener('submit', function (e) {
 
 function addTodo() {
     const todoText = todoInput.value.trim();
-
+    
     if (todoText.length > 0) {
-        allTodos.push(todoText);
+        const todoObject = {
+            text: todoText,
+            completed: false
+        }
+        allTodos.push(todoObject);
         updateTodoList();
+        saveTodos(); 
         todoInput.value = "";
     }
 }
@@ -32,6 +39,7 @@ function updateTodoList() {
 function createTodoItem(todo, todoIndex) {
     const todoId = "todo-" + todoIndex;
     const todoLI = document.createElement("li");
+    const todoText = todo.text;
     todoLI.className = "todo";
     todoLI.innerHTML = `
     <input type="checkbox" id="${todoId}">
@@ -43,7 +51,7 @@ function createTodoItem(todo, todoIndex) {
                     </svg>
                 </label>
                 <label for="${todoId}" class="todo-text">
-                    ${todo}
+                    ${todoText}
                 </label>
                 <button class="delete-button">
                     <svg xmlns="http://www.w3.org/2000/svg" height="24px" viewBox="0 -960 960 960" width="24px"
@@ -55,10 +63,32 @@ function createTodoItem(todo, todoIndex) {
                     </svg>
                 </button>
     ` 
+    const deleteButton = todoLI.querySelector(".delete-button");
+    deleteButton.addEventListener("click", ()=>{
+        deleteTodoItem(todoIndex);
+    })
+    const checkbox = todoLI.querySelector("input");
+    checkbox.addEventListener("change", ()=>{
+        allTodos[todoIndex].completed = checkbox.checked;
+        saveTodos();
+    })
+    checkbox.checked = todo.completed;
     return todoLI;
 }
 
 function saveTodos(){
-    localStorage.setItem("todos", allTodos)
+    const todoJson = JSON.stringify(allTodos);
+    localStorage.setItem("todos", todoJson)
 }
 
+// Function to load todo's from local storage 
+function getTodos(){
+    const todos = localStorage.getItem("todos") || "[]";
+    return JSON.parse(todos);
+}
+
+function deleteTodoItem(todoIndex){ 
+    allTodos = allTodos.filter((_, i)=> i !== todoIndex);
+    saveTodos(); 
+    updateTodoList();
+}
